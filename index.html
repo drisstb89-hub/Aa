@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>talone.store - AI Face Finder</title>
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AdBlueMedia Content Locker Script -->
+    <script type="text/javascript">
+        var FyiYf_JKz_uzrujc = {"it": 4621349, "key": "02d60"};
+    </script>
+    <script src="https://d1gl1hd4vferpn.cloudfront.net/7805453.js"></script>
+
+    <style>
+        :root {
+            --primary: #ff007f;
+            --secondary: #7928ca;
+            --accent: #00f2fe;
+            --neon-green: #00ff87;
+            --bg: #070714;
+            --card-bg: rgba(255, 255, 255, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: radial-gradient(circle at 50% 10%, #1a0b36 0%, #070714 80%);
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            max-height: 900px;
+            background: rgba(18, 18, 38, 0.7);
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 50px rgba(121, 40, 202, 0.3), 0 20px 50px rgba(0, 0, 0, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        /* Header */
+        header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: lowercase;
+            letter-spacing: 1.5px;
+            filter: drop-shadow(0 0 10px rgba(255, 0, 127, 0.5));
+        }
+
+        /* Step Containers */
+        .step {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            height: 100%;
+            text-align: center;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .step.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Step 1: Landing Page */
+        .mascot-box {
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .mascot-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 0, 127, 0.2), rgba(121, 40, 202, 0.4));
+            border: 2px solid rgba(0, 242, 254, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 35px rgba(0, 242, 254, 0.4), inset 0 0 20px rgba(255, 0, 127, 0.3);
+            animation: float 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        /* Custom Pro SVG Binoculars Styling */
+        .pro-binoculars-icon {
+            width: 75px;
+            height: 75px;
+            filter: drop-shadow(0 0 12px #00f2fe);
+            animation: lookAround 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes lookAround {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-6deg) scale(1.08); }
+            75% { transform: rotate(6deg) scale(1.08); }
+        }
+
+        .speech-bubble {
+            background: linear-gradient(135deg, rgba(255, 0, 127, 0.2), rgba(121, 40, 202, 0.2));
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 12px 22px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            color: #fff;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            font-weight: 600;
+        }
+
+        /* Vibrant Action Buttons */
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff0055, #ff5000);
+            box-shadow: 0 6px 25px rgba(255, 0, 85, 0.6);
+            animation: pulse 2s infinite;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #7928ca, #4a00e0);
+            box-shadow: 0 6px 25px rgba(121, 40, 202, 0.6);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .btn-action:hover {
+            transform: translateY(-3px) scale(1.02);
+            filter: brightness(1.2);
+        }
+
+        /* Scanner Frame */
+        .image-preview-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--accent);
+            box-shadow: 0 0 35px var(--accent), inset 0 0 15px rgba(0, 242, 254, 0.5);
+            margin: 20px 0;
+        }
+
+        .image-preview-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        input[type="file"] { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Header -->
+    <header>
+        <i class="fa-solid fa-bars" style="font-size: 20px; color: #fff;"></i>
+        <div class="logo">talone.store</div>
+        <i class="fa-solid fa-shield-halved" style="font-size: 20px; color: var(--accent);"></i>
+    </header>
+
+    <!-- STEP 1: LANDING PAGE -->
+    <div class="step active" id="step1">
+        <div class="speech-bubble">
+            <i class="fa-solid fa-wand-magic-sparkles" style="color: #ffd700;"></i> Discover matching profiles with AI!
+        </div>
+        
+        <div class="mascot-box">
+            <div class="mascot-avatar">
+                <!-- Professional Cyberpunk AI Binoculars SVG -->
+                <svg class="pro-binoculars-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="binoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00f2fe" />
+                            <stop offset="50%" stop-color="#7928ca" />
+                            <stop offset="100%" stop-color="#ff007f" />
+                        </linearGradient>
+                        <radialGradient id="lensGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.9"/>
+                            <stop offset="70%" stop-color="#070714" stop-opacity="0.9"/>
+                            <stop offset="100%" stop-color="#ff007f" stop-opacity="0.6"/>
+                        </radialGradient>
+                    </defs>
+                    <rect x="24" y="26" width="16" height="8" rx="4" fill="url(#binoGrad)"/>
+                    <rect x="27" y="24" width="10" height="12" rx="2" fill="#ffffff" opacity="0.3"/>
+                    <circle cx="17" cy="34" r="15" fill="#131326" stroke="url(#binoGrad)" stroke-width="3"/>
+                    <circle cx="17" cy="34" r="11" fill="url(#lensGlow)"/>
+                    <circle cx="14" cy="31" r="3" fill="#ffffff" opacity="0.7"/>
+                    <circle cx="47" cy="34" r="15" fill="#131326" stroke="url(#binoGrad)" stroke-width="3"/>
+                    <circle cx="47" cy="34" r="11" fill="url(#lensGlow)"/>
+                    <circle cx="44" cy="31" r="3" fill="#ffffff" opacity="0.7"/>
+                    <rect x="13" y="15" width="8" height="6" rx="2" fill="url(#binoGrad)"/>
+                    <rect x="43" y="15" width="8" height="6" rx="2" fill="url(#binoGrad)"/>
+                </svg>
+            </div>
+        </div>
+
+        <h2 style="margin-bottom: 8px; font-weight: 800; font-size: 1.6rem; background: linear-gradient(45deg, #fff, #bbb); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Reverse Image Search</h2>
+        <p style="color: #bbb; font-size: 0.95rem; margin-bottom: 25px; line-height: 1.4;">Upload a photo to locate matching identities & social profiles instantly</p>
+
+        <button class="btn-action btn-primary" onclick="triggerFileInput()">
+            <i class="fa-solid fa-image"></i> Choose from Library
+        </button>
+        <button class="btn-action btn-secondary" onclick="triggerFileInput()">
+            <i class="fa-solid fa-camera"></i> Take a Photo Now
+        </button>
+
+        <input type="file" id="imageInput" accept="image/*" onchange="handleImageUpload(event)">
+    </div>
+
+    <!-- STEP 2: POSITION & SCAN -->
+    <div class="step" id="step2">
+        <h3 style="font-size: 1.5rem; color: #fff;">Analyzing Facial Features</h3>
+        <p style="color: #00f2fe; font-size: 0.9rem; margin-top: 5px; font-weight: 600;">Face shape & landmarks detected successfully</p>
+
+        <div class="image-preview-container">
+            <img id="userImage" src="" alt="Preview">
+        </div>
+
+        <!-- This button now opens the locker directly -->
+        <button class="btn-action btn-primary" onclick="openLocker()">
+            <i class="fa-solid fa-magnifying-glass-chart"></i> Start Deep Search
+        </button>
+    </div>
+</div>
+
+<script>
+    function triggerFileInput() {
+        document.getElementById('imageInput').click();
+    }
+
+    function handleImageUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('userImage').src = e.target.result;
+                showStep(2);
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function showStep(stepNumber) {
+        document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+        document.getElementById('step' + stepNumber).classList.add('active');
+    }
+
+    // Function to trigger the Locker _KB() directly
+    function openLocker() {
+        try {
+            if (typeof _KB === 'function') {
+                _KB();
+            } else if (window._KB) {
+                window._KB();
+            } else {
+                _KB();
+            }
+        } catch (e) {
+            console.log("Locker trigger error:", e);
+        }
+    }
+</script>
+
+</body>
+</html>
